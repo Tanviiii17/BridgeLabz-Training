@@ -1,0 +1,73 @@
+
+package com.capgemini.training.controlflow.level2;
+
+import java.util.Scanner;
+
+public class YoungestAndTallestFriend {
+
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Enter Amar's age: ");
+        int amarAge = input.nextInt();
+
+        System.out.print("Enter Amar's height: ");
+        double amarHeight = input.nextDouble();
+
+        System.out.print("Enter Akbar's age: ");
+        int akbarAge = input.nextInt();
+
+        System.out.print("Enter Akbar's height: ");
+        double akbarHeight = input.nextDouble();
+
+        System.out.print("Enter Anthony's age: ");
+        int anthonyAge = input.nextInt();
+
+        System.out.print("Enter Anthony's height: ");
+        double anthonyHeight = input.nextDouble();
+
+        if (amarAge < 0 || akbarAge < 0 || anthonyAge < 0
+                || amarHeight <= 0 || akbarHeight <= 0
+                || anthonyHeight <= 0) {
+
+            System.out.println("Invalid age or height entered.");
+
+        } else {
+
+            String youngestFriend = "Amar";
+            int youngestAge = amarAge;
+
+            if (akbarAge < youngestAge) {
+                youngestAge = akbarAge;
+                youngestFriend = "Akbar";
+            }
+
+            if (anthonyAge < youngestAge) {
+                youngestAge = anthonyAge;
+                youngestFriend = "Anthony";
+            }
+
+            String tallestFriend = "Amar";
+            double tallestHeight = amarHeight;
+
+            if (akbarHeight > tallestHeight) {
+                tallestHeight = akbarHeight;
+                tallestFriend = "Akbar";
+            }
+
+            if (anthonyHeight > tallestHeight) {
+                tallestHeight = anthonyHeight;
+                tallestFriend = "Anthony";
+            }
+
+            System.out.println("The youngest friend is "
+                    + youngestFriend + " with age " + youngestAge);
+
+            System.out.println("The tallest friend is "
+                    + tallestFriend + " with height " + tallestHeight);
+        }
+
+        input.close();
+    }
+}
